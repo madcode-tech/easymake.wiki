@@ -15,5 +15,5 @@ Email us: madcode.tech [at] gmail [dot] com
 
 ## Articles
 
-  * (Why easymake [English])[https://github.com/madcode-tech/easymake/wiki/Why-easymake%3F-%5BEnglish%5D]
-  * (Why easymake [Russian])[https://github.com/madcode-tech/easymake/wiki/Why-easymake%3F-%5BRussian%5D]
+  * [https://github.com/madcode-tech/easymake/wiki/Why-easymake%3F-%5BEnglish%5D](Why easymake [English])
+  * [https://github.com/madcode-tech/easymake/wiki/Why-easymake%3F-%5BRussian%5D](Why easymake [Russian])
