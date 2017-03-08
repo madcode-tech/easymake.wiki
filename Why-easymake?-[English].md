@@ -7,7 +7,7 @@ But I just want to start coding immediately. And just want to write tests, easy 
 
 If you want the same then you may be interested to know about easymake.
 
-I will describe the basic problems in this article whose solution you can find in easymake.
+I will describe in this article some problems whose solution you can find in easymake.
 
 ## 1. Speed up! Just start coding.
 
