@@ -15,7 +15,7 @@ easymake can be compared with a capsule coffee machine because of its simplicity
 
 easymake contains executable file with analyzer of command-line parameters, the orchestrator of tasks and API (which is used when performing tasks and working with configuration files).
 
-When is starts executing, the passed parameters are analyzed and the appropriate actions are executed. There is usually either copying configuration files to the project folder or running a task.
+When it starts executing, the passed parameters are analyzed and the appropriate actions are executed. There is usually either copying configuration files to the project folder or running a task.
 
 A preset contains a set of tasks and a set of configuration files, and list of packages that are required for its execution.
 
