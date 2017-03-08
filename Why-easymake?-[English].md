@@ -17,59 +17,60 @@ easymake contains executable file with analyzer of command-line parameters, the 
 
 When is starts executing, the passed parameters are analyzed and the appropriate actions are executed. There is usually either copying configuration files to the project folder or running a task.
 
-Пресет содержит в себе набор задач и набор файлов конфигурации, а также перечисление пакетов, которые требуются для обеспечения его работы.
+A preset contains a set of tasks and a set of configuration files, and list of packages that are required for its execution.
 
-Таким образом, чтобы начать разрабатывать с easymake обычно требуется выполнить 5 простых шагов:
+Thus, to start developing with easymake you typically need to make 5 simple steps:
 
-1. npm init
-2. добавление в devDependencies требуемого пресета (easymake указан в зависимостях к пресету, нет необходимости его прописывать явно)
-3. в package.json в разделе config.easymake.preset указать имя используемого пресета из пункта 2.
-4. если в пресете имеется задача на создание начальной структуры проекта - выполнить её (например `easymake --run create-folders`)
-5. Запуск задачи на сборку bundle для разработки (например `easymake --run bundle`)
+1. `npm init`
+2. adding the desired preset in devDependencies (easymake is specified in the dependencies for each preset, there is no need to specify it clearly);
+3. specify the name of the preset from step 2 in partition config.easymake.preset of the package.json;
+4. if there is a task to create initial project’s structure in preset – execute (for example `easymake --run create-folders`)
+5. Run task for make a development bundle (for example `easymake --run bundle`)
 
-**НАЧИНАЕМ РАБОТАТЬ!**
+**START TO WORK!**
 
-Хотим тестировать и узнать покрытие? - нет проблем: `easymake --run test-units` (команда для default-preset'а)
+Do you want to test and get coverage? It is not a problem: `easymake --run test-units` (command for default preset)
 
-Хотим получить сборку на продакшн - нет проблем: `easymake --run bundle --production` (команда для default-preset'а)
+Do you want to make a bundle for production? It is not a problem: `easymake --run bundle --production` (command for default preset)
 
-> С easymake от идеи до начала реализации вас отделяет всего лишь 5 простых шагов.
+> You are only within 5 simple steps from idea to realization with easymake.
 
-## 2. Порядок в работе. Соблюдаем принятые подходы и лучшие практики.
+## 2. Discipline in the work. We are complying with the accepted approaches and best practices.
 
-Я сейчас открыл 2 крупных проекта, в которых я принимал участие, в одном - 12 настроечных и вспомогательных файлов: скрипты запуска, сборки, публикации, настройки Gulp, Babel, EsLint, Webpack, Karma и др. Скрипты используют переменные среды, конец команды на сборку (npm run bundle) проекта может находится за пределами экрана. В другом - 11, задачи практически те же, реализация - совсем другая. Запуск проектов производится абсолютно по разному.
+I have opened two big projects where I took part   - 12 configuration and additional files: run scripts, bundle, deploy, configuration files of Gulp, Babel, EsLint, Webpack, Karma etc. Scripts uses environment variables, length of the command to make build (like `npm run bundle`) may be more than screen line length. In the other project - 11 files, the tasks are almost the same, but realization is quite different. Run commands are completely different.
 
-А теперь представьте что у вас таких проектов не 2, а 22. Кто-то собирает с помощью Gulp, кто-то с помощью Grunt, кто-то тестирует с помощью Jasmine, кто-то с помощью Mocha.
+Now imagine that you have such projects not 2, but 22. Someone make bundle using Gulp, someone using Grunt; someone is testing with Jasmine, someone with Mocha.
 
-Как это все контролировать? Boilerplate? Отлично вы написали его, раздали, каждый склонировал, начал разрабатывать проект, время идет - конфиги пухнут. Вы решаете добавить какое-то правило в линтер, изменить сборку, или фреймворк тестирования - как синхронизировать это с существующими проектами? 22 раза зайти в каждый проект и руками обновлять конфиги и потом смотреть - а работает ли, а не сломалось ли.
+How to control this? Boilerplate? Well, you wrote it, gave it, everybody clone it, began to develop the project, the time goes and configs are grow. You decide to add some rule in linter or change build task or framework for testing - how to synchronize this with existing projects? You need to open each of 22 projects and update the configurations manually and then check them that they are not broken.
 
-При подходе на основе пресетов easymake вы делаете пресет (либо используете существующий) с типовыми задачами, с типовыми правилами, конфигурациями и утилитами. Каждый, начинающий проект - берет пресет и просто начинает работать в том окружении и с теми практиками, которые приняты.
+In the approach based on easymake’s presets, you make a preset (or use existing) with typical tasks and standard rules, configurations and utilities. Every new project takes this preset and just starts to work in that environment and with those practices that are adopted.
 
-Вы нашли что можно улучшить? Какие еще действия можно автоматизировать? Один из проектов переопределил конфигурацию пресета и стало лучше? - Обновите пресет. Далее в каждом проекте участники выполнят только одну команду - `npm update` - и ваши улучшения уже у них.
+You have found what could be improved? What other steps can be automated? One of the projects has overridden preset’s configuration to make some things better? - Update the preset. Then all projects executes only one command - `npm update` - and they will receive your improvements Immediately.
 
-> Один пресет - решение сотни проблем для многих проектов. Решили сто первую? - 1 команда - и ваше решение используют все.
+> One preset is the solution for hundreds of problems in many projects. When you decided the hundred and first - one command - and all teams are using your solution.
 
-## 3. Чистота рабочего места. Я больше не хочу этой копипасты.
+## 3. Keep your workspace clean and tidy. I don't want copy-paste anymore.
 
-С чего начинается проект? Конечно с обустройства той инфраструктуры с помощью которой вы будете его собирать, тестировать, запускать и выполнять другие сопутствующие действия. Вы каждый раз пишете эти конфиги с нуля? Ctrl-C + Ctrl-V (или F5 для фанатов :) ) не надоело? А когда открываешь проект и в корне штук 5 разных .rc?
+How to start a project? Of course you need to organize an infrastructure you will be working at. Do you write all configs from scratch every time? Ctrl-C + Ctrl-V (or F5 for fans :)), are you not tired? And when you open the project and there are 5 some .rc in the root?
 
-Если у вас есть подходящий пресет, все конфиги лежат в нем, никакого мусора. Если же вам надо что-то переопределить - это конечно можно сделать в виде изменения к нужному конфигу, а если это изменение будет полезно в рамках всего пресета его можно будет легко внести в пресет.
+If you have a preset, all configs lies in it, no garbage in project. If you need something to override of course you can do it as a patch to the desired config file, and if this change is helpful for the preset it will be easy to merge it in them.
 
-> Никаких больше копирований конфигов из проекта в проект, никакого зоопарка настроек. Держим проект в чистоте и порядке.
+> No more copying configs from project to project. Keep the project clean and tidy.
 
-## Еще раз о том что дает использование easymake:
-1. Стартуем работу за 5 простых шагов
-2. Используем один пресет - одни подходы и методики разработки, улучшаем их быстро и без проблем.
-3. Не копипастим конфиги и вообще лучше бы их не видеть в проекте.
+## And now once again about what you get when using easymake:
+1. We start working in 5 simple steps.
+2. Use preset and comply with the accepted approaches and best practices, improve them quickly and without problems.
+3. No copy-pasting configs and it would be better not to see them in the project at all.
 
-## easymake всего лишь "почти" очередной task-runner
-но, возможно, он поможет вам изменить ваши процессы разработки к лучшему и тратить больше времени на то что действительно важно, и конечно же, получать больше удовольствия от процесса разработки.
+## Easymake is only "almost" another task-runner
+
+Maybe it will help you to change your development processes to the best and spend more time on what's really important, and of course get more pleasure from development process. 
 <br/>
 <br/>
 <br/>
-В заключении отмечу, что проект создан относительно недавно и находится в стадии разработки, но на текущий момент уже стабильно работающий и активно используемый персонально. Сам easymake врядли будет уже сильно меняться, а вот пресеты - это вещь живая.
+In conclusion, I want to say that the project is relatively new and is still under development, but it is stable and actively used personally for now.
 <br/>
 <br/>
-На текущий момент имеется 2 пресета: для разработки библиотеки и для разработки web-приложения на react. Если у вас есть желание разработать свой пресет или улучшить существующий - буду рад.
+There are 2 presets now: for developing libraries and for developing web applications with _React_. I will be glad if you have a desire to develop your own preset or to improve an existing.
 
-Ссылки на существующие пресеты: https://github.com/madcode-tech/easymake/wiki
+Links to existing presets: https://github.com/madcode-tech/easymake/wiki
