@@ -64,7 +64,7 @@ If you have a preset, all configs lies in it, no garbage in project. If you need
 
 ## Easymake is only "almost" another task-runner
 
-Maybe it will help you to change your development processes to the best and spend more time on what's really important, and of course get more pleasure from development process. 
+Maybe it will help you to change your development processes to the best and spend more time on what's really important, and of course get more pleasure from coding.
 <br/>
 <br/>
 <br/>
