@@ -47,7 +47,7 @@ In the approach based on easymake’s presets, you make a preset (or use existin
 
 You have found what could be improved? What other steps can be automated? One of the projects has overridden preset’s configuration to make some things better? - Update the preset. Then all projects executes only one command - `npm update` - and they will receive your improvements Immediately.
 
-> One preset is the solution for hundreds of problems in many projects. When you decided the hundred and first - one command - and all teams are using your solution.
+> One preset is the solution for hundreds of problems in many projects. When you solved the hundred and first - one command - and all teams are using your solution.
 
 ## 3. Keep your workspace clean and tidy. I don't want copy-paste anymore.
 
